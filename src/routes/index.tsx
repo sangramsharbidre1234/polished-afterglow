@@ -4,18 +4,11 @@ import { MotionConfig } from "framer-motion";
 import { Contact, Footer } from "@/components/portfolio/Contact";
 import { Hero } from "@/components/portfolio/Hero";
 import { Navbar } from "@/components/portfolio/Navbar";
-import {
-  About,
-  Education,
-  Experience,
-  GithubSection,
-  Projects,
-  Skills,
-} from "@/components/portfolio/Sections";
+import { About, LearningLog, Projects, Skills } from "@/components/portfolio/Sections";
 
-const title = "Sangram Sharbidre — Software Engineer | React.js Developer";
+const title = "Sangram Sharbidre — Software Engineer in Mumbai";
 const description =
-  "Portfolio of Sangram Sharbidre, a Software Engineer and React.js Developer in Mumbai building frontend, backend and full stack web applications.";
+  "Portfolio of Sangram Sharbidre, a Software Engineer in Mumbai, India building frontend, backend and full stack web applications.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -47,11 +40,9 @@ function Index() {
         <main id="main">
           <Hero />
           <About />
-          <Skills />
           <Projects />
-          <Experience />
-          <Education />
-          <GithubSection />
+          <Skills />
+          <LearningLog />
           <Contact />
         </main>
         <Footer />

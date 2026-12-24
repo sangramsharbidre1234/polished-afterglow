@@ -5,10 +5,14 @@ import resumeAsset from "@/assets/resume.pdf.asset.json";
 
 export const profile = {
   name: "Sangram Sharbidre",
-  role: "Software Engineer | React.js Developer",
-  location: "Mumbai, Maharashtra, India",
-  intro:
-    "I build responsive, dependable web applications across the stack — clean React interfaces on the front, and Node.js services and well-structured databases behind them.",
+  role: "Software Engineer",
+  location: "Mumbai, India",
+  badge: "Software Engineer · Mumbai, India",
+  // The hero sentence, with the middle part highlighted.
+  introLead: "I'm a Software Engineer focused on ",
+  introHighlight: "Frontend, Backend and Full Stack Development",
+  introRest:
+    ". I enjoy turning ideas into practical applications and building digital solutions that solve real-world problems.",
   email: "sharbidresangram@gmail.com",
   github: "https://github.com/sangramsharbidre1234",
   githubUsername: "sangramsharbidre1234",
@@ -18,25 +22,37 @@ export const profile = {
 
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Education", href: "#education" },
-  { label: "GitHub", href: "#github" },
+  { label: "Skills", href: "#skills" },
+  { label: "Learning Log", href: "#learning-log" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const about = [
-  "I'm a software engineer based in Mumbai with a focus on frontend, backend and full stack development. My path into software started from an electronics background — a Diploma in Electronics and Telecommunication followed by a B.E. in Electronics Engineering — which taught me to think in systems and to care about how things work underneath.",
-  "Since then I've worked hands-on with web applications: as a Full Stack Development Intern at Technoworld Software, as a Software Developer at Kiara Jewellery building internal business tools, and on website development and maintenance for VJ's Express.",
-  "I enjoy building applications that are genuinely useful to people. CleanBharat, my civic issue reporting platform, comes from that interest: using software to make an everyday problem easier to report and resolve.",
+  "I'm a Software Engineer based in Mumbai, India, focused on building modern web applications and scalable software solutions. I work across frontend and backend development, with an interest in creating clean, responsive, and user-friendly digital experiences.",
+  "My academic journey includes a Diploma in Electronics and Telecommunication Engineering, followed by a B.E. in Electronics and Computer Science Engineering. This background helped me develop logical thinking, problem-solving abilities and an understanding of engineering systems.",
+  "I've worked as a Full Stack Development Intern at Technoworld Software, a Software Developer at Kiara Jewellery, and contributed to website development and maintenance at VJ's Express.",
+  "I enjoy solving real-world problems through technology and building applications that deliver practical value. One of my projects, CleanBharat, is a civic issue reporting platform designed to make reporting public cleanliness and infrastructure issues easier.",
+  "I'm continuously learning, improving my development skills and exploring new technologies to build better software.",
+];
+
+export const aboutFacts = [
+  { label: "Based in", value: "Mumbai, India" },
+  { label: "Focus", value: "Frontend, Backend and Full Stack Development" },
+  { label: "Degree", value: "B.E. Electronics and Computer Science Engineering" },
+  { label: "Featured project", value: "CleanBharat" },
 ];
 
 export const skillGroups = [
-  { title: "Frontend", items: ["React.js", "JavaScript", "TypeScript", "Tailwind CSS"] },
-  { title: "Backend", items: ["Node.js", "Express.js", "REST APIs"] },
-  { title: "Database", items: ["MongoDB", "MySQL", "PostgreSQL"] },
-  { title: "Tools", items: ["Git", "GitHub", "Postman", "Zed"] },
+  {
+    title: "Frontend Development",
+    items: ["React.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS"],
+  },
+  {
+    title: "Backend & Database",
+    items: ["Node.js", "Express.js", "REST APIs", "MongoDB", "MySQL", "SQLite"],
+  },
+  { title: "Tools & Technologies", items: ["Git", "GitHub", "VS Code", "Postman", "Zed"] },
 ];
 
 export const project = {
@@ -53,64 +69,48 @@ export const project = {
   planned: ["AI-based waste classification", "IoT integration", "Recycling marketplace"],
   stack: ["React", "Vite", "Tailwind CSS", "FastAPI", "SQLite", "Leaflet"],
   repoUrl: "https://github.com/sangramsharbidre1234/CleanBharat",
+  // Left empty until the real address is known; the Live Demo button stays hidden.
+  liveUrl: "",
 };
 
-// Dates and responsibilities are taken from the resume.
-export const experience = [
+// The Learning Log: education and work from the resume, newest first.
+// Leave period empty when the resume gives no dates.
+export const learningLog = [
   {
-    role: "Website Development and Maintenance",
-    company: "VJ's Express",
+    kind: "Work",
+    title: "Website Development and Maintenance",
+    place: "VJ's Express",
     period: "April 2026 – June 2026",
-    summary:
-      "Worked on the development and maintenance of the company's courier and logistics website: building pages and features, handling updates and content changes, and keeping the site running smoothly.",
+    note: "Worked on the development and maintenance of the company's courier and logistics website: building pages and features, handling updates and content changes, and keeping the site running smoothly.",
   },
   {
-    role: "Software Developer",
-    company: "Kiara Jewellery",
+    kind: "Work",
+    title: "Software Developer",
+    place: "Kiara Jewellery",
     period: "December 2024 – February 2026",
-    summary:
-      "Developed and maintained internal business applications and management tools, including dashboards, QR-based item tracking and employee learning modules, working across application workflows, backend functionality and database operations.",
+    note: "Developed and maintained internal business applications and management tools, including dashboards, QR-based item tracking and employee learning modules, working across application workflows, backend functionality and database operations.",
   },
   {
-    role: "Full Stack Development Intern",
-    company: "Technoworld Software",
+    kind: "Work",
+    title: "Full Stack Development Intern",
+    place: "Technoworld Software",
     period: "July 2024 – December 2024",
-    summary:
-      "Contributed to web application development across frontend and backend tasks: UI components, forms, data validation, API integration, database operations, testing and debugging.",
-  },
-];
-
-export const education = [
-  {
-    title: "B.E. Electronics Engineering",
-    detail: "Shah & Anchor Kutchhi Engineering College · 2021 – 2024",
+    note: "Contributed to web application development across frontend and backend tasks: UI components, forms, data validation, API integration, database operations, testing and debugging.",
   },
   {
-    title: "Diploma in Electronics and Telecommunication",
-    detail: "St. Xavier's Technical Institute · 2018 – 2021",
-  },
-  { title: "HSC – MCVC Electronics", detail: "Higher Secondary Certificate" },
-  { title: "SSC", detail: "Secondary School Certificate" },
-];
-
-// Public repositories from the GitHub profile, with the descriptions GitHub shows.
-export const repositories = [
-  {
-    name: "CleanBharat",
-    description: "Citizen-powered civic platform for reporting garbage and civic issues.",
-    language: "Python",
-    url: "https://github.com/sangramsharbidre1234/CleanBharat",
+    kind: "Education",
+    title: "B.E. Electronics and Computer Science Engineering",
+    place: "Shah & Anchor Kutchhi Engineering College",
+    period: "2021 – 2024",
+    note: "",
   },
   {
-    name: "MERN-Restaurant-Reservation",
-    description: "Full Stack Restaurant Reservation System using MERN Stack",
-    language: "",
-    url: "https://github.com/sangramsharbidre1234/MERN-Restaurant-Reservation",
+    kind: "Education",
+    title: "Diploma in Electronics and Telecommunication Engineering",
+    place: "St. Xavier's Technical Institute",
+    period: "2018 – 2021",
+    note: "",
   },
-  {
-    name: "CropDiiseaseDetection",
-    description: "",
-    language: "Jupyter Notebook",
-    url: "https://github.com/sangramsharbidre1234/CropDiiseaseDetection",
-  },
+  { kind: "Education", title: "HSC – MCVC Electronics", place: "Higher Secondary Certificate", period: "", note: "" },
+  { kind: "Education", title: "SSC", place: "Secondary School Certificate", period: "", note: "" },
 ];

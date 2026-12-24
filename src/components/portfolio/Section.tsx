@@ -29,26 +29,29 @@ export function Section({
   id,
   eyebrow,
   title,
+  tone = "dark",
   children,
   className,
 }: {
   id: string;
   eyebrow: string;
   title: string;
+  tone?: "dark" | "light";
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={cn("py-20 sm:py-24", className)}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn("py-20 sm:py-24", tone === "light" && "section-light", className)}
+    >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <Reveal className="mb-10 sm:mb-12">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            {eyebrow}
-          </p>
-          <h2 id={`${id}-title`} className="text-3xl text-foreground sm:text-4xl">
+        <Reveal className="mb-10 sm:mb-14">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-brand">{eyebrow}</p>
+          <h2 id={`${id}-title`} className="text-3xl text-foreground sm:text-4xl lg:text-5xl">
             {title}
           </h2>
-          <div className="mt-4 h-px w-16 bg-accent-gradient" aria-hidden="true" />
         </Reveal>
         {children}
       </div>
@@ -60,7 +63,7 @@ export function Card({ children, className }: { children: ReactNode; className?:
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card p-6 shadow-card transition-colors duration-300 hover:border-primary/50",
+        "rounded-3xl border border-border bg-card p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 motion-reduce:transform-none sm:p-8",
         className,
       )}
     >

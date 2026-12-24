@@ -31,5 +31,5 @@ use the editor.
 
 ## Project rules
 - Portfolio copy and links live in `src/content/portfolio.ts`; components read from it and hide or disable empty values. Why: content stays editable in one place and nothing fake is rendered.
-- The site is dark-only: palette tokens are set on `:root` in `src/styles.css`. Why: the owner defined a single fixed colour system.
+- Dark palette tokens sit on `:root` in `src/styles.css`; a light section adds the `section-light` class, which re-points the same tokens. Why: components keep one set of semantic classes in both kinds of section.
 - The contact form saves through the `submitContact` server function, then notifies the owner. Why: every message must be stored before any email is attempted.

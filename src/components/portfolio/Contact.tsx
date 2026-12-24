@@ -14,7 +14,7 @@ import { contactSchema } from "@/lib/contact.schema";
 
 import { Card, Reveal, Section } from "./Section";
 
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
 export function Contact() {
   const send = useServerFn(submitContact);
@@ -35,6 +35,7 @@ export function Contact() {
     const parsed = contactSchema.safeParse({
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
+      subject: String(fd.get("subject") ?? ""),
       message: String(fd.get("message") ?? ""),
       trap: String(fd.get("company") ?? ""),
     });
@@ -42,12 +43,16 @@ export function Contact() {
       const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const key = issue.path[0];
-        if (key === "name" || key === "email" || key === "message") next[key] ??= issue.message;
+        if (key === "name" || key === "email" || key === "subject" || key === "message")
+          next[key] ??= issue.message;
       }
       setErrors(next);
+      setSent(false);
       return;
     }
     setErrors({});
+    setSent(false);
+    if (mutation.isPending) return;
     mutation.mutate(
       { data: parsed.data },
       {
@@ -57,16 +62,21 @@ export function Contact() {
             form.reset();
             toast.success("Message sent. Thank you!");
           } else {
-            toast.error("Your message could not be sent. Please try again.");
+            toast.error(
+              `Your message could not be saved on our side. Please try again in a minute, or email ${profile.email} directly.`,
+            );
           }
         },
-        onError: () => toast.error("Your message could not be sent. Please try again."),
+        onError: () =>
+          toast.error(
+            "The message did not reach the server. Check your internet connection and try again.",
+          ),
       },
     );
   }
 
   return (
-    <Section id="contact" eyebrow="Contact" title="Let's Work Together">
+    <Section id="contact" eyebrow="Contact" title="Let's Work Together" tone="light">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <Reveal className="min-w-0">
           <p className="max-w-md leading-relaxed text-muted-foreground">
@@ -80,9 +90,9 @@ export function Contact() {
                   {...(l.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/50"
+                  className="group grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/50"
                 >
-                  <span className="inline-flex size-10 items-center justify-center rounded-lg bg-surface text-primary">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-surface text-primary">
                     <l.icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
@@ -100,7 +110,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.08} className="min-w-0">
-          <Card className="p-6 sm:p-8">
+          <Card className="hover:translate-y-0">
             <form onSubmit={onSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
@@ -138,6 +148,21 @@ export function Contact() {
                 </div>
               </div>
               <div className="space-y-2">
+                <Label htmlFor="subject">Subject</Label>
+                <Input
+                  id="subject"
+                  name="subject"
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? "subject-error" : undefined}
+                  className="h-11 bg-background"
+                />
+                {errors.subject && (
+                  <p id="subject-error" className="text-sm text-destructive">
+                    {errors.subject}
+                  </p>
+                )}
+              </div>
+              <div className="space-y-2">
                 <Label htmlFor="message">Message</Label>
                 <Textarea
                   id="message"
@@ -163,7 +188,7 @@ export function Contact() {
                   {mutation.isPending ? "Sending…" : "Send Message"}
                 </Button>
                 {sent && (
-                  <p role="status" className="text-sm text-primary">
+                  <p role="status" className="text-sm font-medium text-primary">
                     Thanks — your message has been received.
                   </p>
                 )}
@@ -177,15 +202,45 @@ export function Contact() {
 }
 
 export function Footer() {
+  const links = [
+    { label: "GitHub", href: profile.github, icon: Github },
+    { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
+    { label: "Email", href: profile.email ? `mailto:${profile.email}` : "", icon: Mail },
+  ].filter((l) => l.href);
   return (
-    <footer className="border-t border-border py-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 text-sm text-muted-foreground sm:px-8">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
-        <a href="#top" className="transition-colors hover:text-primary">
-          Back to top
-        </a>
+    <footer className="border-t border-border bg-background py-12">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <div>
+            <p className="font-display text-xl font-bold text-foreground">{profile.name}</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {profile.role} | {profile.location}
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-3">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  {...(l.href.startsWith("http")
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-highlight hover:text-highlight"
+                >
+                  <l.icon className="size-4" aria-hidden="true" /> {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-sm text-muted-foreground">
+          <p>
+            © {new Date().getFullYear()} {profile.name}. All rights reserved.
+          </p>
+          <a href="#top" className="transition-colors hover:text-highlight">
+            Back to top
+          </a>
+        </div>
       </div>
     </footer>
   );
